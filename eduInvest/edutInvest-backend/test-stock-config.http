@@ -1,0 +1,319 @@
+### ==================== STOCK CONFIGURATION API TESTS ====================
+
+### 1. Get Stock Configuration Overview
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/configuration
+Authorization: Bearer {{adminToken}}
+
+### 2. STOCK NEWS APIs
+### Create Stock News (Positive Case)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/news
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Công ty công bố kết quả kinh doanh Q4 tăng trưởng mạnh",
+  "content": "Công ty ABC đã công bố kết quả kinh doanh quý 4 với doanh thu tăng 25% so với cùng kỳ năm trước. Lợi nhuận ròng đạt 500 tỷ đồng, vượt kỳ vọng của các nhà phân tích.",
+  "summary": "Kết quả kinh doanh Q4 vượt kỳ vọng với doanh thu tăng 25%",
+  "source": "VnExpress",
+  "url": "https://vnexpress.net/abc-q4-results",
+  "sentiment": "positive",
+  "sentimentScore": 0.8,
+  "publishedAt": "2024-01-15T10:00:00Z",
+  "isRedFlag": false
+}
+
+### Create Stock News (Negative Case - Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/news
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Công ty bị điều tra về gian lận tài chính",
+  "content": "Ủy ban Chứng khoán Nhà nước đã mở cuộc điều tra về các giao dịch tài chính bất thường của công ty ABC. Các giao dịch này có thể liên quan đến việc thao túng giá cổ phiếu.",
+  "summary": "Công ty bị điều tra gian lận tài chính",
+  "source": "Tuổi Trẻ",
+  "url": "https://tuoitre.vn/abc-investigation",
+  "sentiment": "negative",
+  "sentimentScore": -0.9,
+  "publishedAt": "2024-01-20T14:30:00Z",
+  "isRedFlag": true,
+  "redFlagReason": "Tin tức tiêu cực về gian lận tài chính có thể ảnh hưởng nghiêm trọng đến giá cổ phiếu"
+}
+
+### Get Stock News
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/news?page=1&limit=10&isRedFlag=false
+Authorization: Bearer {{adminToken}}
+
+### Get Red Flag News
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/news?page=1&limit=10&isRedFlag=true
+Authorization: Bearer {{adminToken}}
+
+### 3. ANALYST RATINGS APIs
+### Create Analyst Rating (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/analyst-ratings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "analystName": "Nguyễn Văn A",
+  "firmName": "SSI Research",
+  "rating": "strong_buy",
+  "targetPrice": 50000,
+  "currentPrice": 45000,
+  "recommendation": "Mua mạnh - Cổ phiếu có tiềm năng tăng trưởng cao",
+  "analysis": "Công ty có triển vọng tăng trưởng mạnh trong năm 2024 với các dự án mới và thị trường mở rộng.",
+  "publishedAt": "2024-01-18T09:00:00Z",
+  "isRedFlag": false
+}
+
+### Create Analyst Rating (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/analyst-ratings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "analystName": "Trần Thị B",
+  "firmName": "VCBS",
+  "rating": "sell",
+  "targetPrice": 20000,
+  "currentPrice": 45000,
+  "recommendation": "Bán - Cổ phiếu đã được định giá quá cao",
+  "analysis": "Cổ phiếu hiện tại đã được định giá quá cao so với giá trị thực tế. Khuyến nghị bán để chốt lời.",
+  "publishedAt": "2024-01-22T11:00:00Z",
+  "isRedFlag": true,
+  "redFlagReason": "Đánh giá quá lạc quan so với thực tế, có thể dẫn đến quyết định đầu tư sai lầm"
+}
+
+### Get Analyst Ratings
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/analyst-ratings?page=1&limit=10&rating=strong_buy
+Authorization: Bearer {{adminToken}}
+
+### 4. STOCK FINANCIALS APIs
+### Create Stock Financials (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/financials
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "period": "Q4 2023",
+  "periodType": "quarterly",
+  "revenue": 1000000000,
+  "profit": 200000000,
+  "eps": 5000,
+  "growthPercent": 25.5,
+  "currentAssets": 500000000,
+  "longTermAssets": 800000000,
+  "totalAssets": 1300000000,
+  "shortTermDebt": 100000000,
+  "longTermDebt": 200000000,
+  "equity": 1000000000,
+  "operatingCashFlow": 250000000,
+  "roe": 20.0,
+  "roa": 15.4,
+  "debtEquityRatio": 0.3,
+  "currentRatio": 2.5,
+  "isRedFlag": false
+}
+
+### Create Stock Financials (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/financials
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "period": "Q3 2023",
+  "periodType": "quarterly",
+  "revenue": 800000000,
+  "profit": -50000000,
+  "eps": -1250,
+  "growthPercent": -15.2,
+  "currentAssets": 300000000,
+  "longTermAssets": 600000000,
+  "totalAssets": 900000000,
+  "shortTermDebt": 200000000,
+  "longTermDebt": 400000000,
+  "equity": 300000000,
+  "operatingCashFlow": -100000000,
+  "roe": -16.7,
+  "roa": -5.6,
+  "debtEquityRatio": 2.0,
+  "currentRatio": 1.5,
+  "isRedFlag": true,
+  "redFlagReason": "Báo cáo tài chính có nhiều chỉ số tiêu cực: lỗ ròng, tỷ lệ nợ/vốn cao, dòng tiền âm"
+}
+
+### Get Stock Financials
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/financials?page=1&limit=10&periodType=quarterly
+Authorization: Bearer {{adminToken}}
+
+### 5. STOCK LEADERSHIP APIs
+### Create Stock Leadership (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/leadership
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "position": "CEO",
+  "name": "Nguyễn Văn Minh",
+  "experienceYears": 15,
+  "isRedFlag": false
+}
+
+### Create Stock Leadership (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/leadership
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "position": "CFO",
+  "name": "Trần Thị Lan",
+  "experienceYears": 3,
+  "isRedFlag": true,
+  "redFlagReason": "CFO có ít kinh nghiệm, có thể dẫn đến quản lý tài chính kém hiệu quả"
+}
+
+### Get Stock Leadership
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/leadership?page=1&limit=10&position=CEO
+Authorization: Bearer {{adminToken}}
+
+### 6. STOCK SHAREHOLDERS APIs
+### Create Stock Shareholders (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/shareholders
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "rank": 1,
+  "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+  "shares": 50000000,
+  "percentage": 25.5,
+  "type": "institutional",
+  "isRedFlag": false
+}
+
+### Create Stock Shareholders (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/shareholders
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "rank": 2,
+  "name": "Công ty TNHH ABC Holdings",
+  "shares": 30000000,
+  "percentage": 15.3,
+  "type": "institutional",
+  "isRedFlag": true,
+  "redFlagReason": "Cổ đông lớn có thể thao túng giá cổ phiếu, ảnh hưởng đến tính minh bạch"
+}
+
+### Get Stock Shareholders
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/shareholders?page=1&limit=10&type=institutional
+Authorization: Bearer {{adminToken}}
+
+### 7. STOCK INSIDER TRADING APIs
+### Create Stock Insider Trading (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/insider-trading
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Nguyễn Văn Minh",
+  "position": "CEO",
+  "action": "buy",
+  "shares": 10000,
+  "price": 45000,
+  "tradingDate": "2024-01-15",
+  "isRedFlag": false
+}
+
+### Create Stock Insider Trading (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/insider-trading
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Trần Thị Lan",
+  "position": "CFO",
+  "action": "sell",
+  "shares": 50000,
+  "price": 48000,
+  "tradingDate": "2024-01-20",
+  "isRedFlag": true,
+  "redFlagReason": "CFO bán số lượng lớn cổ phiếu ngay trước khi có tin tức tiêu cực, có dấu hiệu giao dịch nội bộ"
+}
+
+### Get Stock Insider Trading
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/insider-trading?page=1&limit=10&action=buy
+Authorization: Bearer {{adminToken}}
+
+### 8. STOCK COMPANY HISTORY APIs
+### Create Stock Company History (Positive)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/company-history
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "year": 2023,
+  "eventTitle": "Ký kết hợp đồng lớn với đối tác quốc tế",
+  "eventDescription": "Công ty đã ký kết hợp đồng trị giá 500 triệu USD với tập đoàn ABC của Mỹ để mở rộng thị trường quốc tế.",
+  "eventType": "partnership",
+  "isRedFlag": false
+}
+
+### Create Stock Company History (Red Flag)
+POST http://localhost:8000/api/admin/stocks/{{stockId}}/company-history
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "year": 2022,
+  "eventTitle": "Bê bối gian lận tài chính",
+  "eventDescription": "Công ty bị phát hiện gian lận trong báo cáo tài chính, dẫn đến việc CEO từ chức và cổ phiếu giảm mạnh.",
+  "eventType": "scandal",
+  "isRedFlag": true,
+  "redFlagReason": "Bê bối gian lận tài chính ảnh hưởng nghiêm trọng đến uy tín và giá trị công ty"
+}
+
+### Get Stock Company History
+GET http://localhost:8000/api/admin/stocks/{{stockId}}/company-history?page=1&limit=10&eventType=partnership
+Authorization: Bearer {{adminToken}}
+
+### ==================== CASE STUDY SCENARIOS ====================
+
+### Scenario 1: Positive Case Study (Learning Good Practices)
+### This creates a complete positive case study for students to learn from
+
+### Scenario 2: Negative Case Study (Learning from Mistakes)
+### This creates a complete negative case study to "trap" students and teach them to identify red flags
+
+### ==================== BULK OPERATIONS ====================
+### These would be additional APIs for bulk operations (to be implemented later)
+
+### Bulk Create News
+### POST http://localhost:8000/api/admin/stocks/{{stockId}}/news/bulk
+### Authorization: Bearer {{adminToken}}
+### Content-Type: application/json
+### 
+### [
+###   {
+###     "title": "News 1",
+###     "content": "Content 1",
+###     "sentiment": "positive",
+###     "isRedFlag": false
+###   },
+###   {
+###     "title": "News 2", 
+###     "content": "Content 2",
+###     "sentiment": "negative",
+###     "isRedFlag": true,
+###     "redFlagReason": "Red flag reason"
+###   }
+### ]
+
+### ==================== NOTES ====================
+### 1. Replace {{stockId}} with actual stock ID
+### 2. Replace {{adminToken}} with actual admin JWT token
+### 3. All APIs require admin role authentication
+### 4. Red flag items are designed to "trap" students and teach them to identify problems
+### 5. Positive items help students learn good investment practices
+### 6. Use the configuration overview API to see the complete picture of a stock's setup
